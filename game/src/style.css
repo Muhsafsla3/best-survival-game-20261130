@@ -1,0 +1,60 @@
+/* style.css — page chrome for EMBERFALL: a dark frame around the canvas,
+   nothing else. The game itself draws everything on the canvas. */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #14100c;
+  color: #f2ead8;
+  font-family: monospace, ui-monospace, "Courier New", monospace;
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+#wrap {
+  text-align: center;
+  padding: 12px;
+}
+
+h1 {
+  font-size: 18px;
+  letter-spacing: 4px;
+  margin: 0 0 8px;
+  color: #ffd23e;
+}
+
+h1 span { color: #f2ead8; font-weight: normal; letter-spacing: 1px; }
+
+canvas {
+  display: block;
+  width: 1280px;
+  max-width: 96vw;
+  height: auto;
+  border: 3px solid #6b4a1e;
+  border-radius: 6px;
+  background: #2b3a6b;
+  cursor: crosshair;
+  image-rendering: auto;
+}
+
+#help {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #cbb98a;
+}
+
+/* On a 720px-tall viewport the page chrome would push the canvas down and
+   clip the game, so the chrome hides and the canvas fills the window. */
+@media (max-height: 800px) {
+  h1, #help { display: none; }
+  #wrap { padding: 0; }
+  body { justify-content: center; }
+}
